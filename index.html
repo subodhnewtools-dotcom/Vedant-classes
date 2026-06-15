@@ -4,14 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vedant Classes - Excel in Maths & Science</title>
+    <meta name="description" content="Expert guidance in Mathematics and Science for STD 5th to 10th | Maharashtra & CBSE boards">
     
-    <!-- Google Fonts -->
+    <!-- Preconnect to external domains -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Preload critical font weights -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (subset for performance) -->
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     
     <style>
         /* CSS Variables */
@@ -27,10 +34,83 @@
             --border-color: #e5e7eb;
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            --gradient-accent: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            --gradient-hero: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+        }
+
+        /* Admission Open Banner */
+        .admission-banner {
+            background: var(--gradient-accent);
+            color: var(--white);
+            text-align: center;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1001;
+        }
+
+        .admission-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .admission-banner-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .admission-badge {
+            background: var(--white);
+            color: var(--accent-orange);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .admission-cta {
+            background: var(--white);
+            color: var(--accent-orange);
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .admission-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
         }
 
         /* Reset & Base Styles */
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -41,10 +121,12 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             color: var(--text-dark);
             line-height: 1.6;
             background-color: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         a {
@@ -94,6 +176,7 @@
             box-shadow: var(--shadow);
             z-index: 1000;
             transition: all 0.3s ease;
+            will-change: box-shadow;
         }
 
         .navbar .container {
@@ -158,7 +241,7 @@
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            background: var(--gradient-hero);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -178,6 +261,63 @@
             opacity: 0.5;
         }
 
+        /* Animated floating shapes in hero */
+        .hero-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .hero-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .hero-shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .hero-shape:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 80%;
+            animation-delay: -5s;
+        }
+
+        .hero-shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 40%;
+            left: 70%;
+            animation-delay: -10s;
+        }
+
+        .hero-shape:nth-child(4) {
+            width: 40px;
+            height: 40px;
+            top: 80%;
+            left: 30%;
+            animation-delay: -15s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(90deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+            75% { transform: translateY(-45px) rotate(270deg); }
+        }
+
         .hero-content {
             position: relative;
             z-index: 1;
@@ -187,43 +327,117 @@
             margin: 0 auto;
         }
 
+        /* Hero animations */
         .hero h1 {
             font-size: 3.5rem;
-            font-weight: 700;
+            font-weight: 800;
             margin-bottom: 1.5rem;
             line-height: 1.2;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.3s;
         }
 
         .hero p {
             font-size: 1.3rem;
             margin-bottom: 2.5rem;
-            opacity: 0.95;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+
+        .hero .btn-primary {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.9s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .btn-primary {
             display: inline-block;
-            background: var(--accent-orange);
+            background: var(--gradient-accent);
             color: var(--white);
             padding: 15px 40px;
             border-radius: 50px;
             font-size: 1.1rem;
             font-weight: 600;
             transition: all 0.3s ease;
-            box-shadow: var(--shadow-lg);
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4);
             border: none;
             cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
         }
 
         .btn-primary:hover {
-            background: var(--accent-orange-hover);
-            transform: translateY(-3px);
-            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.2);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.6);
         }
 
         /* About Section */
         .about {
             background: var(--white);
         }
+
+        /* Scroll animations for sections */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
 
         .about-content {
             display: grid;
@@ -261,22 +475,52 @@
         .feature-item i {
             color: var(--accent-orange);
             font-size: 1.2rem;
+            animation: checkBounce 2s infinite;
+        }
+
+        @keyframes checkBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
         }
 
         .about-image {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            background: var(--gradient-primary);
             border-radius: 20px;
             padding: 40px;
             display: flex;
             justify-content: center;
             align-items: center;
             box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         .about-image i {
             font-size: 10rem;
             color: var(--white);
             opacity: 0.3;
+            position: relative;
+            z-index: 1;
+            animation: iconPulse 3s infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
         }
 
         /* Subjects Section */
@@ -293,26 +537,50 @@
         .subject-card {
             background: var(--white);
             padding: 40px;
-            border-radius: 15px;
+            border-radius: 20px;
             box-shadow: var(--shadow);
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-accent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .subject-card:hover::before {
+            transform: scaleX(1);
         }
 
         .subject-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-lg);
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
         }
 
         .subject-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            width: 90px;
+            height: 90px;
+            background: var(--gradient-primary);
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
             margin: 0 auto 25px;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .subject-card:hover .subject-icon {
+            transform: rotateY(360deg) scale(1.1);
         }
 
         .subject-icon i {
@@ -324,6 +592,7 @@
             font-size: 1.8rem;
             color: var(--primary-blue);
             margin-bottom: 15px;
+            font-weight: 700;
         }
 
         .subject-card p {
@@ -341,10 +610,18 @@
         .topic-tag {
             background: var(--light-bg);
             color: var(--primary-blue);
-            padding: 5px 15px;
-            border-radius: 20px;
+            padding: 8px 18px;
+            border-radius: 25px;
             font-size: 0.9rem;
             font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .topic-tag:hover {
+            background: var(--gradient-primary);
+            color: var(--white);
+            transform: scale(1.1);
         }
 
         /* Boards & Classes Section */
@@ -364,7 +641,7 @@
             border: 2px solid var(--border-color);
             border-radius: 15px;
             padding: 35px;
-            transition: all 0.3s ease;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .board-card:hover {
@@ -437,14 +714,28 @@
         .class-item {
             background: rgba(255, 255, 255, 0.2);
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 15px;
             backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        .class-item:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
         }
 
         .class-item span {
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 700;
             display: block;
+            animation: numberPulse 2s infinite;
+        }
+
+        @keyframes numberPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
         }
 
         .class-item small {
@@ -465,28 +756,54 @@
 
         .feature-card {
             background: var(--white);
-            padding: 30px;
-            border-radius: 15px;
+            padding: 35px 30px;
+            border-radius: 20px;
             box-shadow: var(--shadow);
             text-align: center;
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-accent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover::after {
+            transform: scaleX(1);
         }
 
         .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
+            transform: translateY(-12px) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
         }
 
         .feature-card i {
-            font-size: 2.5rem;
+            font-size: 3rem;
             color: var(--accent-orange);
             margin-bottom: 20px;
+            transition: all 0.4s ease;
+            display: inline-block;
+        }
+
+        .feature-card:hover i {
+            transform: scale(1.2) rotateY(360deg);
+            color: var(--primary-blue);
         }
 
         .feature-card h4 {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             color: var(--primary-blue);
             margin-bottom: 10px;
+            font-weight: 700;
         }
 
         .feature-card p {
@@ -551,7 +868,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: all 0.3s ease;
+            transition: background 0.3s ease, transform 0.3s ease;
         }
 
         .social-links a:hover {
@@ -616,7 +933,7 @@
         .form-submit {
             width: 100%;
             padding: 15px;
-            background: var(--accent-orange);
+            background: var(--gradient-accent);
             color: var(--white);
             border: none;
             border-radius: 10px;
@@ -624,11 +941,30 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(249, 115, 22, 0.4);
+        }
+
+        .form-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .form-submit:hover::before {
+            left: 100%;
         }
 
         .form-submit:hover {
             background: var(--accent-orange-hover);
-            transform: translateY(-2px);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.6);
         }
 
         /* Footer */
@@ -675,7 +1011,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: all 0.3s ease;
+            transition: background 0.3s ease, transform 0.3s ease;
         }
 
         .footer-social a:hover {
@@ -710,6 +1046,11 @@
 
             .classes-grid {
                 grid-template-columns: repeat(3, 1fr);
+            }
+
+            /* Disable complex animations on smaller screens */
+            .feature-card:hover {
+                transform: translateY(-12px);
             }
         }
 
@@ -793,6 +1134,15 @@
     </style>
 </head>
 <body>
+    <!-- Admission Open Banner -->
+    <div class="admission-banner">
+        <div class="admission-banner-content">
+            <span class="admission-badge">🎉 ADMISSION OPEN 2024-25</span>
+            <span>Limited Seats Available! Enroll Now for STD 5th to 10th - Maths & Science Excellence</span>
+            <a href="#contact" class="admission-cta">Apply Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
@@ -815,6 +1165,12 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero">
+        <div class="hero-shapes">
+            <div class="hero-shape"></div>
+            <div class="hero-shape"></div>
+            <div class="hero-shape"></div>
+            <div class="hero-shape"></div>
+        </div>
         <div class="container">
             <div class="hero-content">
                 <h1>Excel in Maths & Science with Vedant Classes</h1>
@@ -827,36 +1183,36 @@
     <!-- About Section -->
     <section id="about" class="about section-padding">
         <div class="container">
-            <h2 class="section-title">About Us</h2>
-            <p class="section-subtitle">Building strong foundations for academic excellence</p>
+            <h2 class="section-title reveal">About Us</h2>
+            <p class="section-subtitle reveal">Building strong foundations for academic excellence</p>
             
             <div class="about-content">
-                <div class="about-text">
+                <div class="about-text reveal-left">
                     <h3>Quality Education You Can Trust</h3>
                     <p>At Vedant Classes, we are dedicated to providing quality tuition in Mathematics and Science for students from 5th to 10th standard. Our mission is to make learning engaging, effective, and enjoyable.</p>
                     <p>We focus on conceptual clarity rather than rote learning, ensuring that students truly understand the fundamentals. With personalized attention and exam-oriented preparation for both Maharashtra and CBSE boards, we help students achieve their academic goals.</p>
                     
                     <div class="about-features">
-                        <div class="feature-item">
+                        <div class="feature-item stagger-1">
                             <i class="fas fa-check-circle"></i>
                             <span>Experienced Faculty</span>
                         </div>
-                        <div class="feature-item">
+                        <div class="feature-item stagger-2">
                             <i class="fas fa-check-circle"></i>
                             <span>Small Batch Sizes</span>
                         </div>
-                        <div class="feature-item">
+                        <div class="feature-item stagger-3">
                             <i class="fas fa-check-circle"></i>
                             <span>Conceptual Clarity</span>
                         </div>
-                        <div class="feature-item">
+                        <div class="feature-item stagger-4">
                             <i class="fas fa-check-circle"></i>
                             <span>Exam Preparation</span>
                         </div>
                     </div>
                 </div>
                 
-                <div class="about-image">
+                <div class="about-image reveal-right">
                     <i class="fas fa-chalkboard-teacher"></i>
                 </div>
             </div>
@@ -866,11 +1222,11 @@
     <!-- Subjects Section -->
     <section id="subjects" class="subjects section-padding">
         <div class="container">
-            <h2 class="section-title">Our Subjects</h2>
-            <p class="section-subtitle">Comprehensive coverage of core subjects</p>
+            <h2 class="section-title reveal">Our Subjects</h2>
+            <p class="section-subtitle reveal">Comprehensive coverage of core subjects</p>
             
             <div class="subjects-grid">
-                <div class="subject-card">
+                <div class="subject-card reveal stagger-1">
                     <div class="subject-icon">
                         <i class="fas fa-calculator"></i>
                     </div>
@@ -884,7 +1240,7 @@
                     </div>
                 </div>
                 
-                <div class="subject-card">
+                <div class="subject-card reveal stagger-2">
                     <div class="subject-icon">
                         <i class="fas fa-flask"></i>
                     </div>
@@ -904,11 +1260,11 @@
     <!-- Boards & Classes Section -->
     <section id="boards" class="boards-classes section-padding">
         <div class="container">
-            <h2 class="section-title">Boards & Classes</h2>
-            <p class="section-subtitle">Comprehensive support for all major boards</p>
+            <h2 class="section-title reveal">Boards & Classes</h2>
+            <p class="section-subtitle reveal">Comprehensive support for all major boards</p>
             
             <div class="boards-grid">
-                <div class="board-card">
+                <div class="board-card reveal stagger-1">
                     <div class="board-header">
                         <div class="board-icon">
                             <i class="fas fa-book"></i>
@@ -923,7 +1279,7 @@
                     </ul>
                 </div>
                 
-                <div class="board-card">
+                <div class="board-card reveal stagger-2">
                     <div class="board-header">
                         <div class="board-icon">
                             <i class="fas fa-award"></i>
@@ -939,30 +1295,30 @@
                 </div>
             </div>
             
-            <div class="classes-highlight">
+            <div class="classes-highlight reveal">
                 <h3>All Classes from 5th to 10th Standard</h3>
                 <div class="classes-grid">
-                    <div class="class-item">
+                    <div class="class-item stagger-1">
                         <span>5th</span>
                         <small>STD</small>
                     </div>
-                    <div class="class-item">
+                    <div class="class-item stagger-2">
                         <span>6th</span>
                         <small>STD</small>
                     </div>
-                    <div class="class-item">
+                    <div class="class-item stagger-3">
                         <span>7th</span>
                         <small>STD</small>
                     </div>
-                    <div class="class-item">
+                    <div class="class-item stagger-4">
                         <span>8th</span>
                         <small>STD</small>
                     </div>
-                    <div class="class-item">
+                    <div class="class-item stagger-1">
                         <span>9th</span>
                         <small>STD</small>
                     </div>
-                    <div class="class-item">
+                    <div class="class-item stagger-2">
                         <span>10th</span>
                         <small>STD</small>
                     </div>
@@ -974,41 +1330,41 @@
     <!-- Why Choose Us Section -->
     <section class="why-choose section-padding">
         <div class="container">
-            <h2 class="section-title">Why Choose Vedant Classes?</h2>
-            <p class="section-subtitle">We're committed to your child's success</p>
+            <h2 class="section-title reveal">Why Choose Vedant Classes?</h2>
+            <p class="section-subtitle reveal">We're committed to your child's success</p>
             
             <div class="features-grid">
-                <div class="feature-card">
+                <div class="feature-card reveal stagger-1">
                     <i class="fas fa-chalkboard-teacher"></i>
                     <h4>Experienced Teachers</h4>
                     <p>Qualified and experienced faculty with proven track records</p>
                 </div>
                 
-                <div class="feature-card">
+                <div class="feature-card reveal stagger-2">
                     <i class="fas fa-users"></i>
                     <h4>Small Batch Sizes</h4>
                     <p>Personalized attention with limited students per batch</p>
                 </div>
                 
-                <div class="feature-card">
+                <div class="feature-card reveal stagger-3">
                     <i class="fas fa-file-alt"></i>
                     <h4>Regular Tests</h4>
                     <p>Frequent assessments to track progress and identify areas for improvement</p>
                 </div>
                 
-                <div class="feature-card">
+                <div class="feature-card reveal stagger-4">
                     <i class="fas fa-comments"></i>
                     <h4>Doubt Clearing</h4>
                     <p>Dedicated sessions to resolve all queries and strengthen understanding</p>
                 </div>
                 
-                <div class="feature-card">
+                <div class="feature-card reveal stagger-1">
                     <i class="fas fa-rupee-sign"></i>
                     <h4>Affordable Fees</h4>
                     <p>Quality education at reasonable and competitive prices</p>
                 </div>
                 
-                <div class="feature-card">
+                <div class="feature-card reveal stagger-2">
                     <i class="fas fa-clock"></i>
                     <h4>Flexible Batches</h4>
                     <p>Multiple timing options to suit your schedule</p>
@@ -1020,8 +1376,8 @@
     <!-- Contact Section -->
     <section id="contact" class="contact section-padding">
         <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="section-subtitle">Ready to start your learning journey? Contact us today!</p>
+            <h2 class="section-title reveal">Get In Touch</h2>
+            <p class="section-subtitle reveal">Ready to start your learning journey? Contact us today!</p>
             
             <div class="contact-wrapper">
                 <div class="contact-info">
@@ -1157,35 +1513,62 @@
     </footer>
 
     <script>
-        // Mobile Menu Toggle
+        // Mobile Menu Toggle - Using event delegation for better performance
         const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
         const navLinks = document.querySelector('.nav-links');
 
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            const icon = mobileMenuBtn.querySelector('i');
-            if (navLinks.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
-
-        // Close mobile menu when clicking on a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
                 const icon = mobileMenuBtn.querySelector('i');
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
+                if (icon) {
+                    if (navLinks.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
             });
-        });
+        }
 
-        // Active Link Highlighting on Scroll
+        // Close mobile menu when clicking on a link - using event delegation
+        if (navLinks) {
+            navLinks.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') {
+                    navLinks.classList.remove('active');
+                    const icon = mobileMenuBtn?.querySelector('i');
+                    if (icon) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        }
+
+        // Active Link Highlighting on Scroll - Throttled for performance
         const sections = document.querySelectorAll('section[id]');
         const navLinksItems = document.querySelectorAll('.nav-links a');
+
+        function throttle(func, delay) {
+            let timeoutId;
+            let lastExecTime = 0;
+            
+            return function(...args) {
+                const currentTime = Date.now();
+                
+                if (currentTime - lastExecTime < delay) {
+                    clearTimeout(timeoutId);
+                    timeoutId = setTimeout(() => {
+                        func.apply(this, args);
+                    }, delay);
+                } else {
+                    lastExecTime = currentTime;
+                    func.apply(this, args);
+                }
+            };
+        }
 
         function highlightNavLink() {
             const scrollY = window.pageYOffset;
@@ -1206,38 +1589,42 @@
             });
         }
 
-        window.addEventListener('scroll', highlightNavLink);
+        // Throttle scroll events to improve performance
+        const throttledHighlight = throttle(highlightNavLink, 100);
+        window.addEventListener('scroll', throttledHighlight, { passive: true });
 
         // Form Submission Handler
         const enquiryForm = document.getElementById('enquiryForm');
 
-        enquiryForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+        if (enquiryForm) {
+            enquiryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
 
-            // Get form values
-            const formData = new FormData(enquiryForm);
-            const name = formData.get('name');
-            const phone = formData.get('phone');
-            const email = formData.get('email');
-            const board = formData.get('board');
-            const classValue = formData.get('class');
-            const subjects = formData.getAll('subject');
-            const message = formData.get('message');
+                // Get form values
+                const formData = new FormData(enquiryForm);
+                const name = formData.get('name');
+                const phone = formData.get('phone');
+                const email = formData.get('email');
+                const board = formData.get('board');
+                const classValue = formData.get('class');
+                const subjects = formData.getAll('subject');
+                const message = formData.get('message');
 
-            // Validate that at least one subject is selected
-            if (subjects.length === 0) {
-                alert('Please select at least one subject.');
-                return;
-            }
+                // Validate that at least one subject is selected
+                if (subjects.length === 0) {
+                    alert('Please select at least one subject.');
+                    return;
+                }
 
-            // Show success message
-            alert(`Thank you, ${name}! Your enquiry has been submitted successfully.\n\nWe'll contact you soon at ${phone} or ${email}.\n\nDetails:\nBoard: ${board}\nClass: ${classValue}\nSubjects: ${subjects.join(', ')}${message ? '\nMessage: ' + message : ''}`);
+                // Show success message
+                alert(`Thank you, ${name}! Your enquiry has been submitted successfully.\n\nWe'll contact you soon at ${phone} or ${email}.\n\nDetails:\nBoard: ${board}\nClass: ${classValue}\nSubjects: ${subjects.join(', ')}${message ? '\nMessage: ' + message : ''}`);
 
-            // Reset form
-            enquiryForm.reset();
-        });
+                // Reset form
+                enquiryForm.reset();
+            });
+        }
 
-        // Smooth scroll for anchor links (fallback for older browsers)
+        // Smooth scroll for anchor links with passive listener
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -1254,18 +1641,24 @@
                         behavior: 'smooth'
                     });
                 }
-            });
+            }, { passive: false });
         });
 
-        // Add shadow to navbar on scroll
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 50) {
-                navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
-            } else {
-                navbar.style.boxShadow = '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)';
+        // Add shadow to navbar on scroll - Throttled
+        const navbar = document.querySelector('.navbar');
+        
+        function updateNavbarShadow() {
+            if (navbar) {
+                if (window.scrollY > 50) {
+                    navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+                } else {
+                    navbar.style.boxShadow = '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)';
+                }
             }
-        });
+        }
+
+        const throttledShadow = throttle(updateNavbarShadow, 100);
+        window.addEventListener('scroll', throttledShadow, { passive: true });
     </script>
 </body>
 </html>
